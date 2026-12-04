@@ -228,14 +228,15 @@ const referenceSearch={
 };
 const referencePages={
  "You Can See Everything":"https://en.wikipedia.org/wiki/You_Can_See_Everything",
+ "The Drama":"https://a24films.com/films/the-drama",
  "The Sinner":"https://en.wikipedia.org/wiki/The_Sinner_(TV_series)",
  "Night Visions":"https://en.wikipedia.org/wiki/Night_Visions_(TV_series)",
  "Extraordinary":"https://en.wikipedia.org/wiki/Extraordinary_(TV_series)",
  "Influencer":"https://en.wikipedia.org/wiki/Influencer_(film)",
  "A Separation":"https://en.wikipedia.org/wiki/A_Separation_(novel)",
- "The Darwin Incident":"https://en.wikipedia.org/wiki/The_Darwin_Incident"
+ "The Darwin Incident":"https://kodansha.us/series/the-darwin-incident/"
 };
-function wikiUrl(title){const key=String(title||"").trim();return referencePages[key]||"https://en.wikipedia.org/w/index.php?search="+encodeURIComponent(referenceSearch[key]||key)}
+function wikiUrl(title){const key=String(title||"").trim();if(key==="Cafe Fabiani"||key==="Fabiani Café"||key==="Author Hotel")return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(key+" Saint Petersburg");return referencePages[key]||"https://en.wikipedia.org/w/index.php?search="+encodeURIComponent(referenceSearch[key]||key)}
 function wikiLink(title,label){return '<a class="resource-link" href="'+wikiUrl(title)+'" target="_blank" rel="noopener noreferrer">'+(label||"Explore on Wikipedia")+' ↗</a>'}
 function resourceAnchor(title,label){
  const t=String(title||"").trim();
